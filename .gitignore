@@ -1,4 +1,5 @@
-# Python cache files
+
+# Python
 __pycache__/
 *.py[cod]
 
@@ -6,12 +7,19 @@ __pycache__/
 .venv/
 venv/
 
-# Pytest cache
+# Pytest
 .pytest_cache/
 
-# IDE settings
-.vscode/
+# Generated files
+output/
 
-# Generated output files
-/output/*
-!/output/.gitkeep
+# RSA keys - never commit private keys
+keys/
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

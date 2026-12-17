@@ -1,91 +1,66 @@
 
 from Crypto.Cipher import DES3
 
-
-SUPPORTED_ALGORITHMS = {
-    "DES",
-    "3DES",
-    "AES"
-}
-
-
-KEY_LENGTHS = {
-    "DES": [8],
-    "3DES": [16, 24],
-    "AES": [16, 24, 32]
-}
+from crypto.constants import (
+    SUPPORTED_SYMMETRIC_ALGORITHMS,
+    KEY_LENGTHS,
+)
 
 
 def validate_algorithm(algorithm):
-    """
-    Validate and normalize the encryption algorithm.
-    """
+    """Validate that the selected symmetric algorithm is supported."""
 
     if not isinstance(algorithm, str):
         raise ValueError("Algorithm must be a string.")
 
-    algorithm = algorithm.strip().upper()
+    algorithm = algorithm.upper()
 
-    if algorithm == "DES3":
-        algorithm = "3DES"
-
-    if algorithm not in SUPPORTED_ALGORITHMS:
-        raise ValueError(
-            f"Unsupported algorithm: {algorithm}. "
-            "Supported algorithms are DES, 3DES and AES."
-        )
+    if algorithm not in SUPPORTED_SYMMETRIC_ALGORITHMS:
+        raise ValueError(f"Unsupported algorithm: {algorithm}")
 
     return algorithm
 
 
 def validate_key(algorithm, key):
-    """
-    Validate the key type and length for the selected algorithm.
-    Returns the normalized key.
-    """
+    """Validate the key type, length and algorithm-specific restrictions."""
 
     algorithm = validate_algorithm(algorithm)
 
     if not isinstance(key, bytes):
         raise ValueError("Key must be provided as bytes.")
 
-    expected_lengths = KEY_LENGTHS[algorithm]
-
-    if len(key) not in expected_lengths:
-        expected = " or ".join(
-            str(length) for length in expected_lengths
-        )
+    if len(key) not in KEY_LENGTHS[algorithm]:
+        allowed_lengths = KEY_LENGTHS[algorithm]
 
         raise ValueError(
             f"Invalid key length for {algorithm}. "
-            f"Expected {expected} bytes, "
-            f"received {len(key)} bytes."
+            f"Allowed lengths: {allowed_lengths} bytes."
         )
 
     if algorithm == "3DES":
         try:
+            # Adjust DES parity bits and reject weak or degenerate keys.
             key = DES3.adjust_key_parity(key)
+
         except ValueError as error:
             raise ValueError(
-                "Invalid 3DES key: the key is weak or degenerate."
+                "Invalid 3DES key. The key is weak or degenerate."
             ) from error
 
     return key
 
 
 def validate_plaintext(plaintext):
-    """
-    Validate plaintext before encryption.
-    """
+    """Validate plaintext input."""
 
     if not isinstance(plaintext, str):
         raise ValueError("Plaintext must be a string.")
 
+    return plaintext
+
 
 def validate_encrypted_data(encrypted_data):
-    """
-    Validate the structure of encrypted data.
-    """
+    """Validate the structure and metadata of encrypted data."""
 
     if not isinstance(encrypted_data, dict):
         raise ValueError("Encrypted data must be a dictionary.")
@@ -95,15 +70,14 @@ def validate_encrypted_data(encrypted_data):
         "mode",
         "padding",
         "iv",
-        "ciphertext"
+        "ciphertext",
     }
 
     missing_fields = required_fields - encrypted_data.keys()
 
     if missing_fields:
         raise ValueError(
-            f"Missing encrypted data fields: "
-            f"{', '.join(sorted(missing_fields))}"
+            f"Encrypted data is missing fields: {sorted(missing_fields)}"
         )
 
     algorithm = validate_algorithm(encrypted_data["algorithm"])
@@ -112,7 +86,7 @@ def validate_encrypted_data(encrypted_data):
         raise ValueError("Unsupported encryption mode.")
 
     if encrypted_data["padding"] != "PKCS7":
-        raise ValueError("Unsupported padding method.")
+        raise ValueError("Unsupported padding scheme.")
 
     if not isinstance(encrypted_data["iv"], str):
         raise ValueError("IV must be a Base64 string.")

@@ -1,30 +1,16 @@
 
 import base64
 
-from Crypto.Cipher import AES, DES, DES3
 from Crypto.Random import get_random_bytes
 from Crypto.Util.Padding import pad
 
+from crypto.constants import BLOCK_SIZES, CIPHER_CLASSES
 from crypto.validation import (
     validate_algorithm,
     validate_key,
-    validate_plaintext
+    validate_plaintext,
 )
 from crypto.storage import save_encrypted_data
-
-
-BLOCK_SIZES = {
-    "DES": 8,
-    "3DES": 8,
-    "AES": 16
-}
-
-
-CIPHER_CLASSES = {
-    "DES": DES,
-    "3DES": DES3,
-    "AES": AES
-}
 
 
 def encrypt_data(algorithm, key, plaintext, output_path=None):
@@ -42,25 +28,21 @@ def encrypt_data(algorithm, key, plaintext, output_path=None):
     """
 
     algorithm = validate_algorithm(algorithm)
-
     key = validate_key(algorithm, key)
-
-    validate_plaintext(plaintext)
+    plaintext = validate_plaintext(plaintext)
 
     cipher_class = CIPHER_CLASSES[algorithm]
-
     block_size = BLOCK_SIZES[algorithm]
 
     iv = get_random_bytes(block_size)
 
     plaintext_bytes = plaintext.encode("utf-8")
-
     padded_data = pad(plaintext_bytes, block_size)
 
     cipher = cipher_class.new(
         key,
         cipher_class.MODE_CBC,
-        iv=iv
+        iv=iv,
     )
 
     ciphertext = cipher.encrypt(padded_data)
@@ -70,7 +52,7 @@ def encrypt_data(algorithm, key, plaintext, output_path=None):
         "mode": "CBC",
         "padding": "PKCS7",
         "iv": base64.b64encode(iv).decode("ascii"),
-        "ciphertext": base64.b64encode(ciphertext).decode("ascii")
+        "ciphertext": base64.b64encode(ciphertext).decode("ascii"),
     }
 
     if output_path is not None:

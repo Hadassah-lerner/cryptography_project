@@ -4,46 +4,50 @@ from pathlib import Path
 
 
 def save_encrypted_data(output_path, encrypted_data):
-    """
-    Save encrypted data as a JSON file.
-    """
-    path = Path(output_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    """Save encrypted data as a JSON file."""
 
-    with path.open("w", encoding="utf-8") as file:
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as file:
         json.dump(
             encrypted_data,
             file,
-            indent=4
+            indent=4,
+            ensure_ascii=False,
         )
 
 
 def load_encrypted_data(input_path):
-    """
-    Load encrypted data from a JSON file.
-    """
-    path = Path(input_path)
+    """Load encrypted data from a JSON file."""
+
+    input_path = Path(input_path)
+
+    if not input_path.is_file():
+        raise FileNotFoundError(
+            f"Encrypted file was not found: {input_path}"
+        )
 
     try:
-        with path.open("r", encoding="utf-8") as file:
-            encrypted_data = json.load(file)
+        with input_path.open("r", encoding="utf-8") as file:
+            return json.load(file)
 
     except json.JSONDecodeError as error:
         raise ValueError(
             "The encrypted file contains invalid JSON."
         ) from error
 
-    return encrypted_data
-
 
 def save_plaintext(output_path, plaintext):
-    """
-    Save decrypted plaintext to a UTF-8 text file.
-    """
-    path = Path(output_path)
-    path.parent.mkdir(parents=True, exist_ok=True)
+    """Save decrypted plaintext to a text file."""
 
-    path.write_text(
-        plaintext,
-        encoding="utf-8"
-    )
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as file:
+        file.write(plaintext)
+
+
+# Alias for a unified naming convention
+def save_decrypted_data(output_path, plaintext):
+    return save_plaintext(output_path, plaintext)
