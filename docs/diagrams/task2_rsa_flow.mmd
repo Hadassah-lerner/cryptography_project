@@ -1,0 +1,20 @@
+flowchart TD
+    A["יצירת זוג מפתחות RSA"] --> B["מפתח ציבורי"]
+    A --> C["מפתח פרטי"]
+    D["טקסט מקורי"] --> E["הצפנה באמצעות RSA-OAEP<br/>עם SHA-256"]
+    B --> E
+    E --> F["טקסט מוצפן"]
+    F --> G["שמירה בקובץ JSON"]
+    G --> H["פענוח באמצעות RSA-OAEP<br/>עם SHA-256"]
+    C --> H
+    H --> I["טקסט מקורי משוחזר"]
+
+    style A fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style B fill:#EAF1FB,stroke:#6B8FC7,color:#29466F
+    style C fill:#FFF4DF,stroke:#D5A64A,color:#6B4B12
+    style D fill:#E8F3EE,stroke:#5B9A7A,color:#244C3B
+    style F fill:#EAF1FB,stroke:#6B8FC7,color:#29466F
+    style I fill:#E8F3EE,stroke:#5B9A7A,color:#244C3B
+    style E fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style H fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style G fill:#F4F4F4,stroke:#999999,color:#444444

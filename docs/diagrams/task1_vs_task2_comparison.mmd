@@ -1,0 +1,32 @@
+flowchart LR
+    subgraph S["מטלה 1 — הצפנה סימטרית"]
+        direction TB
+        S1["מפתח סודי אחד"] --> S2["הצפנה"]
+        S2 --> S3["מידע מוצפן"]
+        S3 --> S4["פענוח עם אותו מפתח"]
+        S4 --> S5["מידע מקורי"]
+    end
+
+    subgraph A["מטלה 2 — הצפנה א־סימטרית"]
+        direction TB
+        A1["זוג מפתחות"] --> A2["ציבורי להצפנה"]
+        A1 --> A3["פרטי לפענוח"]
+        A2 --> A4["הצפנה"]
+        A4 --> A5["מידע מוצפן"]
+        A5 --> A6["פענוח עם המפתח הפרטי"]
+        A3 --> A6
+        A6 --> A7["מידע מקורי"]
+    end
+
+    style S1 fill:#FFF4DF,stroke:#D5A64A,color:#6B4B12
+    style S2 fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style S3 fill:#EAF1FB,stroke:#6B8FC7,color:#29466F
+    style S4 fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style S5 fill:#E8F3EE,stroke:#5B9A7A,color:#244C3B
+    style A1 fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style A2 fill:#EAF1FB,stroke:#6B8FC7,color:#29466F
+    style A3 fill:#FFF4DF,stroke:#D5A64A,color:#6B4B12
+    style A4 fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style A5 fill:#EAF1FB,stroke:#6B8FC7,color:#29466F
+    style A6 fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style A7 fill:#E8F3EE,stroke:#5B9A7A,color:#244C3B

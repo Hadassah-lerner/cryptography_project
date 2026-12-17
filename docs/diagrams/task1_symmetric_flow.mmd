@@ -1,0 +1,16 @@
+flowchart TD
+    A["טקסט מקורי"] --> C["הצפנה סימטרית<br/>AES / DES / 3DES"]
+    K["מפתח סודי משותף"] --> C
+    C --> D["טקסט מוצפן"]
+    D --> E["שמירה בקובץ JSON"]
+    E --> F["פענוח באמצעות אותו מפתח סודי"]
+    K --> F
+    F --> G["טקסט מקורי משוחזר"]
+
+    style A fill:#E8F3EE,stroke:#5B9A7A,color:#244C3B
+    style D fill:#EAF1FB,stroke:#6B8FC7,color:#29466F
+    style G fill:#E8F3EE,stroke:#5B9A7A,color:#244C3B
+    style K fill:#FFF4DF,stroke:#D5A64A,color:#6B4B12
+    style C fill:#F3ECFA,stroke:#9A78BD,color:#513A70
+    style E fill:#F4F4F4,stroke:#999999,color:#444444
+    style F fill:#F3ECFA,stroke:#9A78BD,color:#513A70
