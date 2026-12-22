@@ -11,6 +11,9 @@ from crypto.rsa_utils import (
     load_private_key,
 )
 
+from .hash_utils import hash_data
+
+
 __all__ = [
     "encrypt_data",
     "decrypt_data",
@@ -19,4 +22,5 @@ __all__ = [
     "generate_rsa_keys",
     "load_public_key",
     "load_private_key",
+    "hash_data",
 ]
