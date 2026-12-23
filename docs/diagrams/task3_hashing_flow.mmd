@@ -1,0 +1,48 @@
+
+flowchart TD
+    A([Start]) --> B[Run main.py]
+    B --> C[Display Main Menu]
+    C --> D{Choose Operation}
+
+    D -->|1| E[Symmetric Encryption]
+    D -->|2| F[Hashing - Task 3]
+
+    F --> G[Display Hash Algorithms]
+    G --> H{Choose Hash Algorithm}
+
+    H -->|SHA1| I[Reject SHA1]
+    I --> J[Display Security Error]
+    J --> Z([End])
+
+    H -->|SHA2-256| K[Select SHA2-256]
+    H -->|SHA3-256| L[Select SHA3-256]
+
+    K --> M[Enter Text]
+    L --> M
+
+    M --> N[Call hash_data]
+    N --> O[Validate Text Type]
+    O --> P[Normalize Algorithm Name]
+    P --> Q{Is SHA1?}
+
+    Q -->|Yes| I
+    Q -->|No| R{Is Algorithm Supported?}
+
+    R -->|No| S[Raise Unsupported Algorithm Error]
+    S --> T[Display Error]
+    T --> Z
+
+    R -->|Yes| U[Convert Text to UTF-8 Bytes]
+    U --> V[Calculate Hash Using hashlib]
+    V --> W[Generate Hexadecimal Digest]
+
+    W --> X[Create Output Directory]
+    X --> Y[Write Result to Temporary File]
+    Y --> AA[Atomically Replace Output File]
+    AA --> AB[Return Hash Digest]
+    AB --> AC[Display Algorithm and Hash]
+    AC --> AD[Display Saved File Path]
+    AD --> Z
+
+    D -->|Invalid Choice| AE[Display Menu Error]
+    AE --> Z
