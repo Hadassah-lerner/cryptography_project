@@ -24,21 +24,33 @@ def validate_key_length(algorithm, key):
     The function expects a raw cryptographic key, not a password.
     """
 
+    if not isinstance(key, bytes):
+        raise TypeError("Encryption key must be bytes.")
+
     if algorithm not in KEY_LENGTHS:
-        raise ValueError(f"Unsupported encryption algorithm: {algorithm}")
+        raise ValueError(
+            f"Unsupported encryption algorithm: {algorithm}"
+        )
 
     allowed_lengths = KEY_LENGTHS[algorithm]
 
     if len(key) not in allowed_lengths:
-        allowed_text = " or ".join(str(length) for length in allowed_lengths)
+        allowed_text = " or ".join(
+            str(length) for length in allowed_lengths
+        )
 
         raise ValueError(
             f"Invalid key length for {algorithm}. "
-            f"Expected {allowed_text} bytes, but received {len(key)} bytes."
+            f"Expected {allowed_text} bytes, "
+            f"but received {len(key)} bytes."
         )
 
 
 def run_symmetric_encryption():
+    """
+    Run symmetric encryption and decryption.
+    """
+
     print("\n" + "=" * 50)
     print("Symmetric Encryption")
     print("=" * 50)
@@ -61,8 +73,12 @@ def run_symmetric_encryption():
         return
 
     try:
-        algorithm = validate_algorithm(algorithm_options[choice])
+        # Validate the selected algorithm.
+        algorithm = validate_algorithm(
+            algorithm_options[choice]
+        )
 
+        # Explain the expected key format.
         print(
             "\nEnter a raw encryption key in hexadecimal format."
         )
@@ -71,24 +87,31 @@ def run_symmetric_encryption():
             "Password-based encryption requires a KDF."
         )
 
-        key_hex = input("Encryption key (hex): ").strip()
+        key_hex = input("\nEncryption key (hex): ").strip()
 
+        # Convert the hexadecimal string to bytes.
         try:
             key = bytes.fromhex(key_hex)
+
         except ValueError as error:
             raise ValueError(
                 "Invalid hexadecimal key format."
             ) from error
 
+        # Validate the key length.
         validate_key_length(algorithm, key)
 
+        # Get the plaintext.
         plaintext = input("\nEnter text to encrypt: ")
 
+        # Create the output directory.
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-        encrypted_file = OUTPUT_DIR / f"encrypted_{algorithm}.json"
+        encrypted_file = (
+            OUTPUT_DIR / f"encrypted_{algorithm}.json"
+        )
 
-        # Encryption
+        # Encryption.
         print("\nStarting encryption...")
 
         encrypted_data = encrypt_data(
@@ -101,9 +124,10 @@ def run_symmetric_encryption():
         print("\nEncryption completed successfully.")
         print("\nEncrypted data:")
         print(encrypted_data)
+
         print(f"\nEncrypted data saved to: {encrypted_file}")
 
-        # Decryption
+        # Decryption.
         # The decrypted text is returned but is not saved automatically.
         print("\nStarting decryption...")
 
@@ -120,16 +144,32 @@ def run_symmetric_encryption():
         # Verify the round trip.
         if decrypted_text == plaintext:
             print("\nVerification: SUCCESS")
-            print("The decrypted text matches the original text.")
+            print(
+                "The decrypted text matches the original text."
+            )
+
         else:
             print("\nVerification: FAILED")
-            print("The decrypted text does not match the original text.")
+            print(
+                "The decrypted text does not match "
+                "the original text."
+            )
 
-    except (ValueError, TypeError, FileNotFoundError, OSError) as error:
+    except (
+        ValueError,
+        TypeError,
+        FileNotFoundError,
+        OSError,
+    ) as error:
+
         print(f"\nError: {error}")
 
 
 def run_hashing():
+    """
+    Run the hashing operation.
+    """
+
     print("\n" + "=" * 50)
     print("Hashing - Task 3")
     print("=" * 50)
@@ -156,8 +196,12 @@ def run_hashing():
     try:
         algorithm = algorithm_options[choice]
 
-        output_file = HASH_OUTPUT_DIR / f"hash_{algorithm}.txt"
+        # Determine the output file path.
+        output_file = (
+            HASH_OUTPUT_DIR / f"hash_{algorithm}.txt"
+        )
 
+        # Calculate the hash and save the result.
         digest = hash_data(
             algorithm,
             text,
@@ -167,6 +211,7 @@ def run_hashing():
         print("\nHash calculation completed successfully.")
         print(f"Algorithm: {algorithm}")
         print(f"Hash: {digest}")
+
         print("\nResult saved successfully.")
         print(f"File: {output_file}")
 
@@ -175,6 +220,10 @@ def run_hashing():
 
 
 def main():
+    """
+    Display the main project menu.
+    """
+
     print("=" * 50)
     print("Cryptography Project")
     print("=" * 50)
