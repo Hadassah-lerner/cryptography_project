@@ -1,3 +1,11 @@
+"""
+RSA key generation and PEM file management utilities.
+
+Part of the end-of-course cryptography project (RSA stage). 
+Handles generating 2048-bit key pairs, 
+setting restrictive permissions on private keys, 
+and loading/validating public and private PEM files.
+"""
 
 from pathlib import Path
 

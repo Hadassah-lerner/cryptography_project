@@ -1,3 +1,10 @@
+"""
+Symmetric decryption utilities (DES, 3DES, and AES in CBC mode).
+
+Part of the end-of-course cryptography project (symmetric encryption stage).
+Provides functions to load encrypted payloads, verify metadata, decrypt
+ciphertext back into readable text, and optionally save the plaintext.
+"""
 
 import base64
 import json

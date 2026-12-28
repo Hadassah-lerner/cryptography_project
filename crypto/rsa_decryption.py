@@ -1,3 +1,10 @@
+"""
+Asymmetric RSA decryption utilities using OAEP with SHA-256.
+
+Part of the end-of-course cryptography project (RSA stage). 
+Loads RSA encrypted payloads, validates key and metadata constraints, 
+decrypts the ciphertext with a private key, and optionally saves the plaintext.
+"""
 
 import base64
 import json

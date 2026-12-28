@@ -1,3 +1,10 @@
+"""
+Symmetric encryption utilities (DES, 3DES, and AES in CBC mode).
+
+Part of the end-of-course cryptography project (symmetric encryption stage).
+Provides functions to validate inputs, generate IVs, apply PKCS7 padding,
+encrypt text into JSON-ready payloads, and optionally save the output.
+"""
 
 import base64
 

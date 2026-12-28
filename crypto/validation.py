@@ -1,3 +1,10 @@
+"""
+Input and metadata validation helpers for symmetric cryptography.
+
+Part of the end-of-course cryptography project (symmetric encryption stage).
+Checks algorithm names, key types and lengths, 3DES parity/weakness,
+plaintext types, and required fields in encrypted payloads.
+"""
 
 from Crypto.Cipher import DES3
 

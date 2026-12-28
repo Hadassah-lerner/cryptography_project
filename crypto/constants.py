@@ -1,6 +1,13 @@
+"""
+Shared cryptographic constants and configuration values.
+
+Part of the end-of-course cryptography project (used across symmetric
+encryption, RSA, and hashing modules). 
+Centralizes supported algorithms,
+key lengths, block sizes, cipher classes, and RSA parameters.
+"""
 
 from Crypto.Cipher import AES, DES, DES3
-
 
 # Supported symmetric encryption algorithms
 SUPPORTED_SYMMETRIC_ALGORITHMS = {"DES", "3DES", "AES"}

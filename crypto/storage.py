@@ -1,3 +1,10 @@
+"""
+File persistence helpers for encrypted payloads and plaintext output.
+
+Part of the end-of-course cryptography project (shared across encryption
+and decryption stages). Reads and writes JSON-formatted ciphertexts and
+UTF-8 text files while creating parent directories as needed.
+"""
 
 import json
 from pathlib import Path

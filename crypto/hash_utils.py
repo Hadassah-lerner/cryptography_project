@@ -1,3 +1,10 @@
+"""
+Cryptographic hashing utilities (SHA2-256 and SHA3-256).
+
+Part of the end-of-course cryptography project (Task 3). 
+Normalizes and validates hash algorithms, rejects insecure SHA-1, 
+computes digests for bytes and UTF-8 text, and atomically writes results to disk.
+"""
 
 import hashlib
 import os

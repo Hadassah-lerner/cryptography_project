@@ -1,3 +1,10 @@
+"""
+Asymmetric RSA encryption utilities using OAEP with SHA-256.
+
+Part of the end-of-course cryptography project (RSA stage). 
+Validates plaintext length against RSA-OAEP bounds, 
+encrypts text with a public key, and optionally saves the resulting JSON payload.
+"""
 
 import base64
 
