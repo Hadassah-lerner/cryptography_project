@@ -1,0 +1,6 @@
+{
+    "server_name": "Course Server",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmSSR9fesBbmJ5AAaVwr0\n9nVbQU3svjRcVNrKnVootP2vbhzmH71vIngvym0S351hWm8EAInqhOhaYx5sENDn\nZoIveVeh2BSlD8RpRO+NeTcGDdi80+yqQQzJV7N+zttw7sCFloppf3K0+F0Gs3Pr\nn+RE/fN/c14s7sDoC4mi6D41Eeb70DJJGZG/fR/O5Jr9Ij1jtUOJeHu5gfBG8bI3\nKJhbDwDEDgCXJmE7KLBZW+ELnhUVqboe0ezW4jCgvm/BRpLo4FM4MA1aOxNEjQL0\nC+cSyrvlNTA+I3gW9qNjdmdgk/YkCS/AjCGcI4xBD1lVKm5162mNl0CixPjSWHTH\nCwIDAQAB\n-----END PUBLIC KEY-----",
+    "issuer_name": "Course CA",
+    "signature": "DacICzSrr4b6gWnMDPrhr3eCq1oRATsG+ApBH1KgIdrZ0lAUdT8Xnw5XvgKYwc+JBcARVMPm9yRyjN+iqaCCl2pONtg1bT9YZNBVe2vAF6YFt9yx3KIH8S8rbSEl1a1tiwFbYeN/NfguEAL82qQPLVuXCIglUow0izCNaeo13CBmX9TfmnXf10p8/844AMckJolHQtSvLwd4MqMbrJynnHPsahRLwz3yFuDfskz9Oh50m0JdF/8Y8FZQD2zpr9M01t0rmt7UMbG1eGuqI9qwmNSvXuMGjoNQwJInQhKr+Ks0Zypkmx9zKONOxFYFth43hO/lXb1LYbbR/zw0CDJMdQ=="
+}
